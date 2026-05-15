@@ -1,0 +1,359 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0">
+  <diagram id="drawio26" name="Fabrica bombones">
+    <mxGraphModel dx="1524" dy="876" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="1700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tipo_empresa" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;" value="TIPO_EMPRESA_CLIENTE&#xa;---------------------------&#xa;id_tipo_empresa:{id}:integer&#xa;codigo:{unico}:varchar(50)&#xa;nombre:{1..1}:varchar(120)" vertex="1">
+          <mxGeometry height="88" width="280" x="10" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="depto" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;" value="DEPARTAMENTO_EMPRESA_CLIENTE&#xa;---------------------------&#xa;id_departamento:{id}:integer&#xa;nombre:{1..1}:varchar(120)" vertex="1">
+          <mxGeometry height="72" width="320" x="10" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="cliente" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;" value="CLIENTE&#xa;---------------------------&#xa;id_cliente:{id}:integer&#xa;nombre:{1..1}:varchar(120)&#xa;nombre_empresa:{0..1}:varchar(200)&#xa;es_autonomo:{1..1}:boolean&#xa;email:{0..1}:varchar(200)&#xa;telefono:{0..1}:varchar(40)" vertex="1">
+          <mxGeometry height="130" width="280" x="550" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="envio" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;" value="EMPRESA_ENVIO&#xa;---------------------------&#xa;id_empresa_envio:{id}:integer&#xa;nombre:{1..1}:varchar(200)&#xa;telefono:{0..1}:varchar(40)&#xa;web:{0..1}:varchar(300)" vertex="1">
+          <mxGeometry height="100" width="280" x="820" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="tipo_caja" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;" value="TIPO_CAJA_GRANDE&#xa;---------------------------&#xa;id_tipo_caja_grande:{id}:integer&#xa;nombre:{1..1}:varchar(120)" vertex="1">
+          <mxGeometry height="72" width="280" x="500" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="pedido" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;" value="PEDIDO&#xa;---------------------------&#xa;id_pedido:{id}:integer&#xa;tipo_pedido:{1..1}:varchar(20)&#xa;direccion_envio:{1..1}:text&#xa;fecha_pedido:{1..1}:timestamptz&#xa;num_cajas_grandes_industrial:{0..1}:integer" vertex="1">
+          <mxGeometry height="115" width="320" x="1130" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="linea" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;fillColor=#f8cecc;" value="LINEA_PEDIDO_PERSONALIZADO&#xa;---------------------------&#xa;id_linea:{id}:integer&#xa;num_cajas_pequenas:{1..1}:integer" vertex="1">
+          <mxGeometry height="72" width="300" x="1627" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="linea_ind" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;fillColor=#f8cecc;" value="LINEA_PEDIDO_INDUSTRIAL&#xa;---------------------------&#xa;id_linea:{id}:integer&#xa;num_cajas_grandes:{1..1}:integer" vertex="1">
+          <mxGeometry height="72" width="300" x="2163" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="sabor" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;" value="SABOR&#xa;---------------------------&#xa;id_sabor:{id}:integer&#xa;nombre:{unico}:varchar(80)&#xa;activo:{1..1}:boolean&#xa;cantidad_stock:{1..1}:integer&#xa;stock_minimo:{1..1}:integer" vertex="1">
+          <mxGeometry height="115" width="280" x="1780" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="proveedor" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;" value="PROVEEDOR&#xa;---------------------------&#xa;id_proveedor:{id}:integer&#xa;nombre:{1..1}:varchar(200)&#xa;contacto:{0..1}:varchar(200)&#xa;telefono:{0..1}:varchar(40)&#xa;email:{0..1}:varchar(200)&#xa;notas:{0..1}:text" vertex="1">
+          <mxGeometry height="130" width="280" x="220" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="tipo_cinta" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;fillColor=#d0cee2;strokeColor=#56517e;" value="TIPO_CINTA_TRANSPORTADORA&#xa;---------------------------&#xa;id_tipo_cinta:{id}:integer&#xa;codigo:{unico}:varchar(50)&#xa;nombre:{1..1}:varchar(120)" vertex="1">
+          <mxGeometry height="88" width="300" x="173" y="1226" as="geometry" />
+        </mxCell>
+        <mxCell id="cinta" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;fillColor=#e1d5e7;" value="CINTA_TRANSPORTADORA&#xa;---------------------------&#xa;id_cinta:{id}:integer" vertex="1">
+          <mxGeometry height="58" width="260" x="173" y="878" as="geometry" />
+        </mxCell>
+        <mxCell id="tipo_sensor" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;" value="TIPO_SENSOR&#xa;---------------------------&#xa;id_tipo_sensor:{id}:integer&#xa;codigo:{unico}:varchar(50)&#xa;nombre:{1..1}:varchar(120)" vertex="1">
+          <mxGeometry height="88" width="260" x="560" y="1170" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;fillColor=#e1d5e7;" value="SENSOR&#xa;---------------------------&#xa;id_sensor:{id}:integer&#xa;activo:{1..1}:boolean" vertex="1">
+          <mxGeometry height="72" width="220" x="1031" y="871" as="geometry" />
+        </mxCell>
+        <mxCell id="robot_sensor" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;fillColor=#f8cecc;" value="ROBOT_SENSOR&#xa;---------------------------&#xa;rol:{0..1}:varchar(80)" vertex="1">
+          <mxGeometry height="58" width="250" x="1414" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="robot" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;fillColor=#e1d5e7;" value="ROBOT&#xa;---------------------------&#xa;id_robot:{id}:integer&#xa;activo:{1..1}:boolean" vertex="1">
+          <mxGeometry height="72" width="200" x="1731" y="991" as="geometry" />
+        </mxCell>
+        <mxCell id="efector" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;fillColor=#e1d5e7;" value="EFECTOR_FINAL&#xa;---------------------------&#xa;id_efector:{id}:integer" vertex="1">
+          <mxGeometry height="58" width="220" x="2184" y="995" as="geometry" />
+        </mxCell>
+        <mxCell id="activar" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontFamily=Courier New;fontSize=11;strokeWidth=2;fillColor=#f8cecc;" value="ACTIVAR&#xa;---------------------------&#xa;orden_cola:{1..1}:integer&#xa;fecha_encolado:{1..1}:timestamptz" vertex="1">
+          <mxGeometry height="72" width="260" x="1380" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="nota2" parent="1" style="text;html=0;fontSize=12;fontFamily=Courier New;fontStyle=1" value="--- PLANTA ---" vertex="1">
+          <mxGeometry height="24" width="100" x="40" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="tipo_empresa" style="endArrow=none;html=0;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0;entryDx=0;entryDy=0;" target="cliente">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1n" connectable="0" parent="e1" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Clasifica" vertex="1">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1a" connectable="0" parent="e1" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="e1b" connectable="0" parent="e1" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="-27" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="depto" style="endArrow=none;html=0;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=1;entryDx=0;entryDy=0;" target="cliente">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2n" connectable="0" parent="e2" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Tiene" vertex="1">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2a" connectable="0" parent="e2" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="e2b" connectable="0" parent="e2" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="-29" y="7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="cliente" style="endArrow=none;html=0;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.4;" target="pedido">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3n" connectable="0" parent="e3" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Realiza" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3a" connectable="0" parent="e3" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry">
+            <mxPoint x="-5" y="11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3b" connectable="0" parent="e3" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="-23" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="envio" style="endArrow=none;html=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pedido">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4n" connectable="0" parent="e4" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Transporta" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry" />
+        </mxCell>
+        <mxCell id="e4a" connectable="0" parent="e4" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="e4b" connectable="0" parent="e4" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="20" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="tipo_caja" style="endArrow=none;html=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.8;" target="pedido">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5n" connectable="0" parent="e5" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Embala" vertex="1">
+          <mxGeometry relative="1" x="0.1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5a" connectable="0" parent="e5" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="e5b" connectable="0" parent="e5" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="-8" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="pedido" style="endArrow=none;html=0;strokeWidth=2;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" target="linea">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6n" connectable="0" parent="e6" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Contiene" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6a" connectable="0" parent="e6" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="e6b" connectable="0" parent="e6" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="-4" y="27" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="linea" style="endArrow=none;html=0;strokeWidth=2;exitX=0.5;exitY=1;entryX=0;entryY=0;entryDx=0;entryDy=0;" target="sabor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="1845" y="597" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7n" connectable="0" parent="e7" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Incluye" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry" />
+        </mxCell>
+        <mxCell id="e7a" connectable="0" parent="e7" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry">
+            <mxPoint x="10" y="-9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7b" connectable="0" parent="e7" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="10" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6i" edge="1" parent="1" source="pedido" style="endArrow=none;html=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.65;entryX=0;entryY=0.5;" target="linea_ind">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6in" connectable="0" parent="e6i" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Contiene" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry">
+            <mxPoint y="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6ia" connectable="0" parent="e6i" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="e6ib" connectable="0" parent="e6i" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="e7i" edge="1" parent="1" source="linea_ind" style="endArrow=none;html=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sabor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7in" connectable="0" parent="e7i" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Incluye" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry" />
+        </mxCell>
+        <mxCell id="e7ia" connectable="0" parent="e7i" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="e7ib" connectable="0" parent="e7i" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="proveedor" style="endArrow=none;html=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" target="sabor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9n" connectable="0" parent="e9" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Suministra" vertex="1">
+          <mxGeometry relative="1" x="0.15" as="geometry" />
+        </mxCell>
+        <mxCell id="e9a" connectable="0" parent="e9" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="e9b" connectable="0" parent="e9" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="proveedor" style="endArrow=none;html=0;strokeWidth=2;exitX=1;exitY=0;entryX=0;entryY=1;" target="tipo_caja">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10n" connectable="0" parent="e10" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Suministra" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry" />
+        </mxCell>
+        <mxCell id="e10a" connectable="0" parent="e10" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="e10b" connectable="0" parent="e10" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" edge="1" parent="1" source="tipo_cinta" style="endArrow=none;html=0;strokeWidth=2;entryX=0;entryY=0.5;exitX=0;exitY=0;exitDx=0;exitDy=0;" target="cinta">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="504" y="1273" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b1n" connectable="0" parent="b1" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Define" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry" />
+        </mxCell>
+        <mxCell id="b1a" connectable="0" parent="b1" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry">
+            <mxPoint x="32" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b1b" connectable="0" parent="b1" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="14" y="31" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1" edge="1" parent="1" source="cinta" style="endArrow=none;html=0;strokeWidth=2;exitX=1;exitY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="868" y="907" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1a" connectable="0" parent="sc1" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2" edge="1" parent="1" style="endArrow=none;html=0;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="sensor">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="868" y="907" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc2b" connectable="0" parent="sc2" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="-26" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rc2" edge="1" parent="1" source="cinta" style="endArrow=none;html=0;strokeWidth=2;entryX=0;entryY=0.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="robot">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="356" y="1035" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rc2n" connectable="0" parent="rc2" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Controla" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry">
+            <mxPoint x="-68" y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rc2a" connectable="0" parent="rc2" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="rc2b" connectable="0" parent="rc2" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="-15" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b3" edge="1" parent="1" source="tipo_sensor" style="endArrow=none;html=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=1;" target="sensor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b3n" connectable="0" parent="b3" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Clasifica" vertex="1">
+          <mxGeometry relative="1" x="0.1" as="geometry" />
+        </mxCell>
+        <mxCell id="b3a" connectable="0" parent="b3" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" edge="1" parent="1" source="robot" style="endArrow=none;html=0;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="efector">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b4n" connectable="0" parent="b4" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Lleva" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry" />
+        </mxCell>
+        <mxCell id="b4a" connectable="0" parent="b4" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="b4b" connectable="0" parent="b4" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="-30" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rs1" edge="1" parent="1" source="robot" style="endArrow=none;html=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0;entryX=1;entryY=0.5;exitDx=0;exitDy=0;" target="robot_sensor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rs1a" connectable="0" parent="rs1" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry">
+            <mxPoint x="5" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rs1b" connectable="0" parent="rs1" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="rs2" edge="1" parent="1" source="robot_sensor" style="endArrow=none;html=0;strokeWidth=2;exitX=0;exitY=0.5;entryX=1;entryY=0.25;" target="sensor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rs2n" connectable="0" parent="rs2" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Mide" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry">
+            <mxPoint y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rs2a" connectable="0" parent="rs2" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry">
+            <mxPoint x="-27" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rs2b" connectable="0" parent="rs2" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="act1" edge="1" parent="1" source="pedido" style="endArrow=none;html=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="activar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="act1a" connectable="0" parent="act1" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="act1b" connectable="0" parent="act1" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="10" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act2" edge="1" parent="1" source="activar" style="endArrow=none;html=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="robot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="act2n" connectable="0" parent="act2" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=11;fontStyle=2" value="Activar" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry">
+            <mxPoint x="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act2a" connectable="0" parent="act2" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="act2b" connectable="0" parent="act2" style="edgeLabel;html=0;fontFamily=Courier New;fontSize=12;fontStyle=1" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

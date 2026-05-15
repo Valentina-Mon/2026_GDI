@@ -1,0 +1,1697 @@
+--
+-- PostgreSQL database dump
+--
+
+\restrict fjoZQdT5hu9V6mVsSEhPVqhK2QI1hTatmuFbqJcTVXgbsObhNwj6AZNOpP9nW9o
+
+-- Dumped from database version 18.3
+-- Dumped by pg_dump version 18.3
+
+-- Started on 2026-05-15 23:30:36
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 249 (class 1259 OID 18491)
+-- Name: activar; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.activar (
+    id_pedido integer NOT NULL,
+    id_robot integer NOT NULL,
+    orden_cola integer NOT NULL,
+    fecha_encolado timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT activar_orden_cola_check CHECK ((orden_cola > 0))
+);
+
+
+ALTER TABLE public.activar OWNER TO postgres;
+
+--
+-- TOC entry 242 (class 1259 OID 18440)
+-- Name: cinta_transportadora; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.cinta_transportadora (
+    id_cinta integer NOT NULL,
+    id_tipo_cinta integer NOT NULL
+);
+
+
+ALTER TABLE public.cinta_transportadora OWNER TO postgres;
+
+--
+-- TOC entry 241 (class 1259 OID 18439)
+-- Name: cinta_transportadora_id_cinta_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.cinta_transportadora_id_cinta_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.cinta_transportadora_id_cinta_seq OWNER TO postgres;
+
+--
+-- TOC entry 5196 (class 0 OID 0)
+-- Dependencies: 241
+-- Name: cinta_transportadora_id_cinta_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.cinta_transportadora_id_cinta_seq OWNED BY public.cinta_transportadora.id_cinta;
+
+
+--
+-- TOC entry 224 (class 1259 OID 18261)
+-- Name: cliente; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.cliente (
+    id_cliente integer NOT NULL,
+    nombre character varying(120) NOT NULL,
+    nombre_empresa character varying(200),
+    id_tipo_empresa integer NOT NULL,
+    es_autonomo boolean DEFAULT false NOT NULL,
+    id_departamento_empresa integer,
+    email character varying(200),
+    telefono character varying(40),
+    CONSTRAINT ck_cliente_departamento CHECK ((((es_autonomo = true) AND (id_departamento_empresa IS NULL)) OR (es_autonomo = false)))
+);
+
+
+ALTER TABLE public.cliente OWNER TO postgres;
+
+--
+-- TOC entry 223 (class 1259 OID 18260)
+-- Name: cliente_id_cliente_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.cliente_id_cliente_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.cliente_id_cliente_seq OWNER TO postgres;
+
+--
+-- TOC entry 5197 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: cliente_id_cliente_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.cliente_id_cliente_seq OWNED BY public.cliente.id_cliente;
+
+
+--
+-- TOC entry 222 (class 1259 OID 18252)
+-- Name: departamento_empresa_cliente; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.departamento_empresa_cliente (
+    id_departamento integer NOT NULL,
+    nombre character varying(120) NOT NULL
+);
+
+
+ALTER TABLE public.departamento_empresa_cliente OWNER TO postgres;
+
+--
+-- TOC entry 221 (class 1259 OID 18251)
+-- Name: departamento_empresa_cliente_id_departamento_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.departamento_empresa_cliente_id_departamento_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.departamento_empresa_cliente_id_departamento_seq OWNER TO postgres;
+
+--
+-- TOC entry 5198 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: departamento_empresa_cliente_id_departamento_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.departamento_empresa_cliente_id_departamento_seq OWNED BY public.departamento_empresa_cliente.id_departamento;
+
+
+--
+-- TOC entry 254 (class 1259 OID 18566)
+-- Name: efector_final; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.efector_final (
+    id_efector integer NOT NULL,
+    id_robot integer NOT NULL
+);
+
+
+ALTER TABLE public.efector_final OWNER TO postgres;
+
+--
+-- TOC entry 253 (class 1259 OID 18565)
+-- Name: efector_final_id_efector_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.efector_final_id_efector_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.efector_final_id_efector_seq OWNER TO postgres;
+
+--
+-- TOC entry 5199 (class 0 OID 0)
+-- Dependencies: 253
+-- Name: efector_final_id_efector_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.efector_final_id_efector_seq OWNED BY public.efector_final.id_efector;
+
+
+--
+-- TOC entry 232 (class 1259 OID 18335)
+-- Name: empresa_envio; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.empresa_envio (
+    id_empresa_envio integer NOT NULL,
+    nombre character varying(200) NOT NULL,
+    telefono character varying(40),
+    web character varying(300)
+);
+
+
+ALTER TABLE public.empresa_envio OWNER TO postgres;
+
+--
+-- TOC entry 231 (class 1259 OID 18334)
+-- Name: empresa_envio_id_empresa_envio_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.empresa_envio_id_empresa_envio_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.empresa_envio_id_empresa_envio_seq OWNER TO postgres;
+
+--
+-- TOC entry 5200 (class 0 OID 0)
+-- Dependencies: 231
+-- Name: empresa_envio_id_empresa_envio_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.empresa_envio_id_empresa_envio_seq OWNED BY public.empresa_envio.id_empresa_envio;
+
+
+--
+-- TOC entry 238 (class 1259 OID 18404)
+-- Name: linea_pedido_industrial; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.linea_pedido_industrial (
+    id_linea integer NOT NULL,
+    id_pedido integer NOT NULL,
+    id_sabor integer NOT NULL,
+    num_cajas_grandes integer NOT NULL,
+    CONSTRAINT linea_pedido_industrial_num_cajas_grandes_check CHECK ((num_cajas_grandes > 0))
+);
+
+
+ALTER TABLE public.linea_pedido_industrial OWNER TO postgres;
+
+--
+-- TOC entry 237 (class 1259 OID 18403)
+-- Name: linea_pedido_industrial_id_linea_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.linea_pedido_industrial_id_linea_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.linea_pedido_industrial_id_linea_seq OWNER TO postgres;
+
+--
+-- TOC entry 5201 (class 0 OID 0)
+-- Dependencies: 237
+-- Name: linea_pedido_industrial_id_linea_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.linea_pedido_industrial_id_linea_seq OWNED BY public.linea_pedido_industrial.id_linea;
+
+
+--
+-- TOC entry 236 (class 1259 OID 18380)
+-- Name: linea_pedido_personalizado; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.linea_pedido_personalizado (
+    id_linea integer NOT NULL,
+    id_pedido integer NOT NULL,
+    id_sabor integer NOT NULL,
+    num_cajas_pequenas integer NOT NULL,
+    CONSTRAINT linea_pedido_personalizado_num_cajas_pequenas_check CHECK ((num_cajas_pequenas > 0))
+);
+
+
+ALTER TABLE public.linea_pedido_personalizado OWNER TO postgres;
+
+--
+-- TOC entry 235 (class 1259 OID 18379)
+-- Name: linea_pedido_personalizado_id_linea_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.linea_pedido_personalizado_id_linea_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.linea_pedido_personalizado_id_linea_seq OWNER TO postgres;
+
+--
+-- TOC entry 5202 (class 0 OID 0)
+-- Dependencies: 235
+-- Name: linea_pedido_personalizado_id_linea_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.linea_pedido_personalizado_id_linea_seq OWNED BY public.linea_pedido_personalizado.id_linea;
+
+
+--
+-- TOC entry 234 (class 1259 OID 18346)
+-- Name: pedido; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.pedido (
+    id_pedido integer NOT NULL,
+    id_cliente integer NOT NULL,
+    tipo_pedido character varying(20) NOT NULL,
+    direccion_envio text NOT NULL,
+    fecha_pedido timestamp with time zone DEFAULT now() NOT NULL,
+    id_empresa_envio integer NOT NULL,
+    id_tipo_caja_grande integer,
+    num_cajas_grandes_industrial integer,
+    CONSTRAINT ck_pedido_industrial_cajas CHECK ((((tipo_pedido)::text <> 'INDUSTRIAL'::text) OR ((num_cajas_grandes_industrial >= 2) AND (num_cajas_grandes_industrial <= 4)))),
+    CONSTRAINT ck_pedido_tipo_caja CHECK (((((tipo_pedido)::text = 'PERSONALIZADO'::text) AND (id_tipo_caja_grande IS NOT NULL)) OR (((tipo_pedido)::text = 'INDUSTRIAL'::text) AND (id_tipo_caja_grande IS NULL)))),
+    CONSTRAINT pedido_tipo_pedido_check CHECK (((tipo_pedido)::text = ANY ((ARRAY['PERSONALIZADO'::character varying, 'INDUSTRIAL'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.pedido OWNER TO postgres;
+
+--
+-- TOC entry 233 (class 1259 OID 18345)
+-- Name: pedido_id_pedido_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.pedido_id_pedido_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.pedido_id_pedido_seq OWNER TO postgres;
+
+--
+-- TOC entry 5203 (class 0 OID 0)
+-- Dependencies: 233
+-- Name: pedido_id_pedido_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.pedido_id_pedido_seq OWNED BY public.pedido.id_pedido;
+
+
+--
+-- TOC entry 226 (class 1259 OID 18286)
+-- Name: proveedor; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.proveedor (
+    id_proveedor integer NOT NULL,
+    nombre character varying(200) NOT NULL,
+    contacto character varying(200),
+    telefono character varying(40),
+    email character varying(200),
+    notas text
+);
+
+
+ALTER TABLE public.proveedor OWNER TO postgres;
+
+--
+-- TOC entry 225 (class 1259 OID 18285)
+-- Name: proveedor_id_proveedor_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.proveedor_id_proveedor_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.proveedor_id_proveedor_seq OWNER TO postgres;
+
+--
+-- TOC entry 5204 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: proveedor_id_proveedor_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.proveedor_id_proveedor_seq OWNED BY public.proveedor.id_proveedor;
+
+
+--
+-- TOC entry 248 (class 1259 OID 18482)
+-- Name: robot; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.robot (
+    id_robot integer NOT NULL,
+    activo boolean DEFAULT true NOT NULL,
+    nombre character varying(120),
+    tipo_robot character varying(20)
+);
+
+
+ALTER TABLE public.robot OWNER TO postgres;
+
+--
+-- TOC entry 251 (class 1259 OID 18531)
+-- Name: robot_cinta; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.robot_cinta (
+    id_robot integer NOT NULL,
+    id_cinta integer NOT NULL
+);
+
+
+ALTER TABLE public.robot_cinta OWNER TO postgres;
+
+--
+-- TOC entry 247 (class 1259 OID 18481)
+-- Name: robot_id_robot_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.robot_id_robot_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.robot_id_robot_seq OWNER TO postgres;
+
+--
+-- TOC entry 5205 (class 0 OID 0)
+-- Dependencies: 247
+-- Name: robot_id_robot_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.robot_id_robot_seq OWNED BY public.robot.id_robot;
+
+
+--
+-- TOC entry 252 (class 1259 OID 18548)
+-- Name: robot_sensor; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.robot_sensor (
+    id_robot integer NOT NULL,
+    id_sensor integer NOT NULL,
+    rol character varying(80)
+);
+
+
+ALTER TABLE public.robot_sensor OWNER TO postgres;
+
+--
+-- TOC entry 228 (class 1259 OID 18297)
+-- Name: sabor; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.sabor (
+    id_sabor integer NOT NULL,
+    nombre character varying(80) NOT NULL,
+    id_proveedor integer NOT NULL,
+    activo boolean DEFAULT true NOT NULL,
+    cantidad_stock integer DEFAULT 0 NOT NULL,
+    stock_minimo integer DEFAULT 50 NOT NULL
+);
+
+
+ALTER TABLE public.sabor OWNER TO postgres;
+
+--
+-- TOC entry 227 (class 1259 OID 18296)
+-- Name: sabor_id_sabor_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.sabor_id_sabor_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.sabor_id_sabor_seq OWNER TO postgres;
+
+--
+-- TOC entry 5206 (class 0 OID 0)
+-- Dependencies: 227
+-- Name: sabor_id_sabor_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.sabor_id_sabor_seq OWNED BY public.sabor.id_sabor;
+
+
+--
+-- TOC entry 246 (class 1259 OID 18466)
+-- Name: sensor; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.sensor (
+    id_sensor integer NOT NULL,
+    id_tipo_sensor integer NOT NULL,
+    activo boolean DEFAULT true NOT NULL
+);
+
+
+ALTER TABLE public.sensor OWNER TO postgres;
+
+--
+-- TOC entry 250 (class 1259 OID 18514)
+-- Name: sensor_cinta; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.sensor_cinta (
+    id_sensor integer NOT NULL,
+    id_cinta integer NOT NULL
+);
+
+
+ALTER TABLE public.sensor_cinta OWNER TO postgres;
+
+--
+-- TOC entry 245 (class 1259 OID 18465)
+-- Name: sensor_id_sensor_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.sensor_id_sensor_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.sensor_id_sensor_seq OWNER TO postgres;
+
+--
+-- TOC entry 5207 (class 0 OID 0)
+-- Dependencies: 245
+-- Name: sensor_id_sensor_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.sensor_id_sensor_seq OWNED BY public.sensor.id_sensor;
+
+
+--
+-- TOC entry 230 (class 1259 OID 18320)
+-- Name: tipo_caja_grande; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.tipo_caja_grande (
+    id_tipo_caja_grande integer NOT NULL,
+    nombre character varying(120) NOT NULL,
+    id_proveedor integer NOT NULL
+);
+
+
+ALTER TABLE public.tipo_caja_grande OWNER TO postgres;
+
+--
+-- TOC entry 229 (class 1259 OID 18319)
+-- Name: tipo_caja_grande_id_tipo_caja_grande_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.tipo_caja_grande_id_tipo_caja_grande_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.tipo_caja_grande_id_tipo_caja_grande_seq OWNER TO postgres;
+
+--
+-- TOC entry 5208 (class 0 OID 0)
+-- Dependencies: 229
+-- Name: tipo_caja_grande_id_tipo_caja_grande_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.tipo_caja_grande_id_tipo_caja_grande_seq OWNED BY public.tipo_caja_grande.id_tipo_caja_grande;
+
+
+--
+-- TOC entry 240 (class 1259 OID 18428)
+-- Name: tipo_cinta_transportadora; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.tipo_cinta_transportadora (
+    id_tipo_cinta integer NOT NULL,
+    codigo character varying(50) NOT NULL,
+    nombre character varying(120) NOT NULL
+);
+
+
+ALTER TABLE public.tipo_cinta_transportadora OWNER TO postgres;
+
+--
+-- TOC entry 239 (class 1259 OID 18427)
+-- Name: tipo_cinta_transportadora_id_tipo_cinta_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.tipo_cinta_transportadora_id_tipo_cinta_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.tipo_cinta_transportadora_id_tipo_cinta_seq OWNER TO postgres;
+
+--
+-- TOC entry 5209 (class 0 OID 0)
+-- Dependencies: 239
+-- Name: tipo_cinta_transportadora_id_tipo_cinta_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.tipo_cinta_transportadora_id_tipo_cinta_seq OWNED BY public.tipo_cinta_transportadora.id_tipo_cinta;
+
+
+--
+-- TOC entry 220 (class 1259 OID 18240)
+-- Name: tipo_empresa_cliente; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.tipo_empresa_cliente (
+    id_tipo_empresa integer NOT NULL,
+    codigo character varying(50) NOT NULL,
+    nombre character varying(120) NOT NULL
+);
+
+
+ALTER TABLE public.tipo_empresa_cliente OWNER TO postgres;
+
+--
+-- TOC entry 219 (class 1259 OID 18239)
+-- Name: tipo_empresa_cliente_id_tipo_empresa_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.tipo_empresa_cliente_id_tipo_empresa_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.tipo_empresa_cliente_id_tipo_empresa_seq OWNER TO postgres;
+
+--
+-- TOC entry 5210 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: tipo_empresa_cliente_id_tipo_empresa_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.tipo_empresa_cliente_id_tipo_empresa_seq OWNED BY public.tipo_empresa_cliente.id_tipo_empresa;
+
+
+--
+-- TOC entry 244 (class 1259 OID 18454)
+-- Name: tipo_sensor; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.tipo_sensor (
+    id_tipo_sensor integer NOT NULL,
+    codigo character varying(50) NOT NULL,
+    nombre character varying(120) NOT NULL
+);
+
+
+ALTER TABLE public.tipo_sensor OWNER TO postgres;
+
+--
+-- TOC entry 243 (class 1259 OID 18453)
+-- Name: tipo_sensor_id_tipo_sensor_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.tipo_sensor_id_tipo_sensor_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.tipo_sensor_id_tipo_sensor_seq OWNER TO postgres;
+
+--
+-- TOC entry 5211 (class 0 OID 0)
+-- Dependencies: 243
+-- Name: tipo_sensor_id_tipo_sensor_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.tipo_sensor_id_tipo_sensor_seq OWNED BY public.tipo_sensor.id_tipo_sensor;
+
+
+--
+-- TOC entry 4917 (class 2604 OID 18443)
+-- Name: cinta_transportadora id_cinta; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cinta_transportadora ALTER COLUMN id_cinta SET DEFAULT nextval('public.cinta_transportadora_id_cinta_seq'::regclass);
+
+
+--
+-- TOC entry 4903 (class 2604 OID 18264)
+-- Name: cliente id_cliente; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cliente ALTER COLUMN id_cliente SET DEFAULT nextval('public.cliente_id_cliente_seq'::regclass);
+
+
+--
+-- TOC entry 4902 (class 2604 OID 18255)
+-- Name: departamento_empresa_cliente id_departamento; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.departamento_empresa_cliente ALTER COLUMN id_departamento SET DEFAULT nextval('public.departamento_empresa_cliente_id_departamento_seq'::regclass);
+
+
+--
+-- TOC entry 4924 (class 2604 OID 18569)
+-- Name: efector_final id_efector; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.efector_final ALTER COLUMN id_efector SET DEFAULT nextval('public.efector_final_id_efector_seq'::regclass);
+
+
+--
+-- TOC entry 4911 (class 2604 OID 18338)
+-- Name: empresa_envio id_empresa_envio; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.empresa_envio ALTER COLUMN id_empresa_envio SET DEFAULT nextval('public.empresa_envio_id_empresa_envio_seq'::regclass);
+
+
+--
+-- TOC entry 4915 (class 2604 OID 18407)
+-- Name: linea_pedido_industrial id_linea; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linea_pedido_industrial ALTER COLUMN id_linea SET DEFAULT nextval('public.linea_pedido_industrial_id_linea_seq'::regclass);
+
+
+--
+-- TOC entry 4914 (class 2604 OID 18383)
+-- Name: linea_pedido_personalizado id_linea; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linea_pedido_personalizado ALTER COLUMN id_linea SET DEFAULT nextval('public.linea_pedido_personalizado_id_linea_seq'::regclass);
+
+
+--
+-- TOC entry 4912 (class 2604 OID 18349)
+-- Name: pedido id_pedido; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.pedido ALTER COLUMN id_pedido SET DEFAULT nextval('public.pedido_id_pedido_seq'::regclass);
+
+
+--
+-- TOC entry 4905 (class 2604 OID 18289)
+-- Name: proveedor id_proveedor; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.proveedor ALTER COLUMN id_proveedor SET DEFAULT nextval('public.proveedor_id_proveedor_seq'::regclass);
+
+
+--
+-- TOC entry 4921 (class 2604 OID 18485)
+-- Name: robot id_robot; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.robot ALTER COLUMN id_robot SET DEFAULT nextval('public.robot_id_robot_seq'::regclass);
+
+
+--
+-- TOC entry 4906 (class 2604 OID 18300)
+-- Name: sabor id_sabor; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sabor ALTER COLUMN id_sabor SET DEFAULT nextval('public.sabor_id_sabor_seq'::regclass);
+
+
+--
+-- TOC entry 4919 (class 2604 OID 18469)
+-- Name: sensor id_sensor; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sensor ALTER COLUMN id_sensor SET DEFAULT nextval('public.sensor_id_sensor_seq'::regclass);
+
+
+--
+-- TOC entry 4910 (class 2604 OID 18323)
+-- Name: tipo_caja_grande id_tipo_caja_grande; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.tipo_caja_grande ALTER COLUMN id_tipo_caja_grande SET DEFAULT nextval('public.tipo_caja_grande_id_tipo_caja_grande_seq'::regclass);
+
+
+--
+-- TOC entry 4916 (class 2604 OID 18431)
+-- Name: tipo_cinta_transportadora id_tipo_cinta; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.tipo_cinta_transportadora ALTER COLUMN id_tipo_cinta SET DEFAULT nextval('public.tipo_cinta_transportadora_id_tipo_cinta_seq'::regclass);
+
+
+--
+-- TOC entry 4901 (class 2604 OID 18243)
+-- Name: tipo_empresa_cliente id_tipo_empresa; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.tipo_empresa_cliente ALTER COLUMN id_tipo_empresa SET DEFAULT nextval('public.tipo_empresa_cliente_id_tipo_empresa_seq'::regclass);
+
+
+--
+-- TOC entry 4918 (class 2604 OID 18457)
+-- Name: tipo_sensor id_tipo_sensor; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.tipo_sensor ALTER COLUMN id_tipo_sensor SET DEFAULT nextval('public.tipo_sensor_id_tipo_sensor_seq'::regclass);
+
+
+--
+-- TOC entry 5185 (class 0 OID 18491)
+-- Dependencies: 249
+-- Data for Name: activar; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.activar (id_pedido, id_robot, orden_cola, fecha_encolado) FROM stdin;
+2	1	1	2026-05-15 22:46:22.184895+02
+2	2	2	2026-05-15 22:46:22.184895+02
+\.
+
+
+--
+-- TOC entry 5178 (class 0 OID 18440)
+-- Dependencies: 242
+-- Data for Name: cinta_transportadora; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.cinta_transportadora (id_cinta, id_tipo_cinta) FROM stdin;
+1	1
+2	2
+\.
+
+
+--
+-- TOC entry 5160 (class 0 OID 18261)
+-- Dependencies: 224
+-- Data for Name: cliente; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.cliente (id_cliente, nombre, nombre_empresa, id_tipo_empresa, es_autonomo, id_departamento_empresa, email, telefono) FROM stdin;
+1	Laura Gómez	Bombonerías del Sur	1	f	1	laura@bomboneriasur.es	611222333
+2	Pedro Solis	Pedro Bombones	3	t	\N	pedro@email.es	\N
+\.
+
+
+--
+-- TOC entry 5158 (class 0 OID 18252)
+-- Dependencies: 222
+-- Data for Name: departamento_empresa_cliente; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.departamento_empresa_cliente (id_departamento, nombre) FROM stdin;
+1	Compras
+2	Marketing
+3	Logística
+\.
+
+
+--
+-- TOC entry 5190 (class 0 OID 18566)
+-- Dependencies: 254
+-- Data for Name: efector_final; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.efector_final (id_efector, id_robot) FROM stdin;
+1	1
+2	1
+3	2
+\.
+
+
+--
+-- TOC entry 5168 (class 0 OID 18335)
+-- Dependencies: 232
+-- Data for Name: empresa_envio; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.empresa_envio (id_empresa_envio, nombre, telefono, web) FROM stdin;
+1	Envíos Rápidos SA	900100200	https://enviosrapidos.example
+\.
+
+
+--
+-- TOC entry 5174 (class 0 OID 18404)
+-- Dependencies: 238
+-- Data for Name: linea_pedido_industrial; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.linea_pedido_industrial (id_linea, id_pedido, id_sabor, num_cajas_grandes) FROM stdin;
+1	2	1	2
+2	2	3	4
+\.
+
+
+--
+-- TOC entry 5172 (class 0 OID 18380)
+-- Dependencies: 236
+-- Data for Name: linea_pedido_personalizado; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.linea_pedido_personalizado (id_linea, id_pedido, id_sabor, num_cajas_pequenas) FROM stdin;
+1	1	1	3
+2	1	2	2
+\.
+
+
+--
+-- TOC entry 5170 (class 0 OID 18346)
+-- Dependencies: 234
+-- Data for Name: pedido; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.pedido (id_pedido, id_cliente, tipo_pedido, direccion_envio, fecha_pedido, id_empresa_envio, id_tipo_caja_grande, num_cajas_grandes_industrial) FROM stdin;
+1	1	PERSONALIZADO	Polígono Sur, nave 4, Sevilla	2026-05-15 22:46:22.184895+02	1	1	\N
+2	2	INDUSTRIAL	Calle Mayor 10, Madrid	2026-05-15 22:46:22.184895+02	1	\N	3
+\.
+
+
+--
+-- TOC entry 5162 (class 0 OID 18286)
+-- Dependencies: 226
+-- Data for Name: proveedor; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.proveedor (id_proveedor, nombre, contacto, telefono, email, notas) FROM stdin;
+1	Chocolates Norte SL	Ana Ruiz	600111222	ana@chocolatesnorte.es	\N
+\.
+
+
+--
+-- TOC entry 5184 (class 0 OID 18482)
+-- Dependencies: 248
+-- Data for Name: robot; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.robot (id_robot, activo, nombre, tipo_robot) FROM stdin;
+1	t	\N	\N
+2	t	\N	\N
+\.
+
+
+--
+-- TOC entry 5187 (class 0 OID 18531)
+-- Dependencies: 251
+-- Data for Name: robot_cinta; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.robot_cinta (id_robot, id_cinta) FROM stdin;
+1	1
+1	2
+2	2
+\.
+
+
+--
+-- TOC entry 5188 (class 0 OID 18548)
+-- Dependencies: 252
+-- Data for Name: robot_sensor; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.robot_sensor (id_robot, id_sensor, rol) FROM stdin;
+1	1	entrada_posicion
+1	2	entrada_peso
+2	3	entrada_posicion
+\.
+
+
+--
+-- TOC entry 5164 (class 0 OID 18297)
+-- Dependencies: 228
+-- Data for Name: sabor; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.sabor (id_sabor, nombre, id_proveedor, activo, cantidad_stock, stock_minimo) FROM stdin;
+1	Avellana	1	t	200	50
+2	Menta	1	t	80	50
+3	Caramelo	1	t	150	50
+\.
+
+
+--
+-- TOC entry 5182 (class 0 OID 18466)
+-- Dependencies: 246
+-- Data for Name: sensor; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.sensor (id_sensor, id_tipo_sensor, activo) FROM stdin;
+1	1	t
+2	2	t
+3	1	t
+\.
+
+
+--
+-- TOC entry 5186 (class 0 OID 18514)
+-- Dependencies: 250
+-- Data for Name: sensor_cinta; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.sensor_cinta (id_sensor, id_cinta) FROM stdin;
+1	1
+2	1
+3	2
+\.
+
+
+--
+-- TOC entry 5166 (class 0 OID 18320)
+-- Dependencies: 230
+-- Data for Name: tipo_caja_grande; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.tipo_caja_grande (id_tipo_caja_grande, nombre, id_proveedor) FROM stdin;
+1	Caja regalo estándar	1
+2	Caja industrial reforzada	1
+\.
+
+
+--
+-- TOC entry 5176 (class 0 OID 18428)
+-- Dependencies: 240
+-- Data for Name: tipo_cinta_transportadora; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.tipo_cinta_transportadora (id_tipo_cinta, codigo, nombre) FROM stdin;
+1	CIN-PEQ	Cinta pequeña
+2	CIN-GRA	Cinta grande
+\.
+
+
+--
+-- TOC entry 5156 (class 0 OID 18240)
+-- Dependencies: 220
+-- Data for Name: tipo_empresa_cliente; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.tipo_empresa_cliente (id_tipo_empresa, codigo, nombre) FROM stdin;
+1	PYME	Pequeña y mediana empresa
+2	GRAN	Gran empresa
+3	AUTO	Autónomo
+\.
+
+
+--
+-- TOC entry 5180 (class 0 OID 18454)
+-- Dependencies: 244
+-- Data for Name: tipo_sensor; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.tipo_sensor (id_tipo_sensor, codigo, nombre) FROM stdin;
+1	SEN-POS	Sensor posición
+2	SEN-PES	Sensor peso
+\.
+
+
+--
+-- TOC entry 5212 (class 0 OID 0)
+-- Dependencies: 241
+-- Name: cinta_transportadora_id_cinta_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.cinta_transportadora_id_cinta_seq', 2, true);
+
+
+--
+-- TOC entry 5213 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: cliente_id_cliente_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.cliente_id_cliente_seq', 2, true);
+
+
+--
+-- TOC entry 5214 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: departamento_empresa_cliente_id_departamento_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.departamento_empresa_cliente_id_departamento_seq', 3, true);
+
+
+--
+-- TOC entry 5215 (class 0 OID 0)
+-- Dependencies: 253
+-- Name: efector_final_id_efector_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.efector_final_id_efector_seq', 3, true);
+
+
+--
+-- TOC entry 5216 (class 0 OID 0)
+-- Dependencies: 231
+-- Name: empresa_envio_id_empresa_envio_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.empresa_envio_id_empresa_envio_seq', 1, true);
+
+
+--
+-- TOC entry 5217 (class 0 OID 0)
+-- Dependencies: 237
+-- Name: linea_pedido_industrial_id_linea_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.linea_pedido_industrial_id_linea_seq', 2, true);
+
+
+--
+-- TOC entry 5218 (class 0 OID 0)
+-- Dependencies: 235
+-- Name: linea_pedido_personalizado_id_linea_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.linea_pedido_personalizado_id_linea_seq', 2, true);
+
+
+--
+-- TOC entry 5219 (class 0 OID 0)
+-- Dependencies: 233
+-- Name: pedido_id_pedido_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.pedido_id_pedido_seq', 2, true);
+
+
+--
+-- TOC entry 5220 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: proveedor_id_proveedor_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.proveedor_id_proveedor_seq', 1, true);
+
+
+--
+-- TOC entry 5221 (class 0 OID 0)
+-- Dependencies: 247
+-- Name: robot_id_robot_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.robot_id_robot_seq', 2, true);
+
+
+--
+-- TOC entry 5222 (class 0 OID 0)
+-- Dependencies: 227
+-- Name: sabor_id_sabor_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.sabor_id_sabor_seq', 3, true);
+
+
+--
+-- TOC entry 5223 (class 0 OID 0)
+-- Dependencies: 245
+-- Name: sensor_id_sensor_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.sensor_id_sensor_seq', 3, true);
+
+
+--
+-- TOC entry 5224 (class 0 OID 0)
+-- Dependencies: 229
+-- Name: tipo_caja_grande_id_tipo_caja_grande_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.tipo_caja_grande_id_tipo_caja_grande_seq', 2, true);
+
+
+--
+-- TOC entry 5225 (class 0 OID 0)
+-- Dependencies: 239
+-- Name: tipo_cinta_transportadora_id_tipo_cinta_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.tipo_cinta_transportadora_id_tipo_cinta_seq', 2, true);
+
+
+--
+-- TOC entry 5226 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: tipo_empresa_cliente_id_tipo_empresa_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.tipo_empresa_cliente_id_tipo_empresa_seq', 3, true);
+
+
+--
+-- TOC entry 5227 (class 0 OID 0)
+-- Dependencies: 243
+-- Name: tipo_sensor_id_tipo_sensor_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.tipo_sensor_id_tipo_sensor_seq', 2, true);
+
+
+--
+-- TOC entry 4975 (class 2606 OID 18503)
+-- Name: activar activar_id_robot_orden_cola_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.activar
+    ADD CONSTRAINT activar_id_robot_orden_cola_key UNIQUE (id_robot, orden_cola);
+
+
+--
+-- TOC entry 4977 (class 2606 OID 18501)
+-- Name: activar activar_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.activar
+    ADD CONSTRAINT activar_pkey PRIMARY KEY (id_pedido, id_robot);
+
+
+--
+-- TOC entry 4965 (class 2606 OID 18447)
+-- Name: cinta_transportadora cinta_transportadora_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cinta_transportadora
+    ADD CONSTRAINT cinta_transportadora_pkey PRIMARY KEY (id_cinta);
+
+
+--
+-- TOC entry 4939 (class 2606 OID 18274)
+-- Name: cliente cliente_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cliente
+    ADD CONSTRAINT cliente_pkey PRIMARY KEY (id_cliente);
+
+
+--
+-- TOC entry 4937 (class 2606 OID 18259)
+-- Name: departamento_empresa_cliente departamento_empresa_cliente_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.departamento_empresa_cliente
+    ADD CONSTRAINT departamento_empresa_cliente_pkey PRIMARY KEY (id_departamento);
+
+
+--
+-- TOC entry 4985 (class 2606 OID 18573)
+-- Name: efector_final efector_final_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.efector_final
+    ADD CONSTRAINT efector_final_pkey PRIMARY KEY (id_efector);
+
+
+--
+-- TOC entry 4949 (class 2606 OID 18344)
+-- Name: empresa_envio empresa_envio_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.empresa_envio
+    ADD CONSTRAINT empresa_envio_pkey PRIMARY KEY (id_empresa_envio);
+
+
+--
+-- TOC entry 4957 (class 2606 OID 18416)
+-- Name: linea_pedido_industrial linea_pedido_industrial_id_pedido_id_sabor_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linea_pedido_industrial
+    ADD CONSTRAINT linea_pedido_industrial_id_pedido_id_sabor_key UNIQUE (id_pedido, id_sabor);
+
+
+--
+-- TOC entry 4959 (class 2606 OID 18414)
+-- Name: linea_pedido_industrial linea_pedido_industrial_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linea_pedido_industrial
+    ADD CONSTRAINT linea_pedido_industrial_pkey PRIMARY KEY (id_linea);
+
+
+--
+-- TOC entry 4953 (class 2606 OID 18392)
+-- Name: linea_pedido_personalizado linea_pedido_personalizado_id_pedido_id_sabor_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linea_pedido_personalizado
+    ADD CONSTRAINT linea_pedido_personalizado_id_pedido_id_sabor_key UNIQUE (id_pedido, id_sabor);
+
+
+--
+-- TOC entry 4955 (class 2606 OID 18390)
+-- Name: linea_pedido_personalizado linea_pedido_personalizado_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linea_pedido_personalizado
+    ADD CONSTRAINT linea_pedido_personalizado_pkey PRIMARY KEY (id_linea);
+
+
+--
+-- TOC entry 4951 (class 2606 OID 18363)
+-- Name: pedido pedido_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.pedido
+    ADD CONSTRAINT pedido_pkey PRIMARY KEY (id_pedido);
+
+
+--
+-- TOC entry 4941 (class 2606 OID 18295)
+-- Name: proveedor proveedor_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.proveedor
+    ADD CONSTRAINT proveedor_pkey PRIMARY KEY (id_proveedor);
+
+
+--
+-- TOC entry 4981 (class 2606 OID 18537)
+-- Name: robot_cinta robot_cinta_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.robot_cinta
+    ADD CONSTRAINT robot_cinta_pkey PRIMARY KEY (id_robot, id_cinta);
+
+
+--
+-- TOC entry 4973 (class 2606 OID 18490)
+-- Name: robot robot_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.robot
+    ADD CONSTRAINT robot_pkey PRIMARY KEY (id_robot);
+
+
+--
+-- TOC entry 4983 (class 2606 OID 18554)
+-- Name: robot_sensor robot_sensor_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.robot_sensor
+    ADD CONSTRAINT robot_sensor_pkey PRIMARY KEY (id_robot, id_sensor);
+
+
+--
+-- TOC entry 4943 (class 2606 OID 18313)
+-- Name: sabor sabor_nombre_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sabor
+    ADD CONSTRAINT sabor_nombre_key UNIQUE (nombre);
+
+
+--
+-- TOC entry 4945 (class 2606 OID 18311)
+-- Name: sabor sabor_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sabor
+    ADD CONSTRAINT sabor_pkey PRIMARY KEY (id_sabor);
+
+
+--
+-- TOC entry 4979 (class 2606 OID 18520)
+-- Name: sensor_cinta sensor_cinta_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sensor_cinta
+    ADD CONSTRAINT sensor_cinta_pkey PRIMARY KEY (id_sensor, id_cinta);
+
+
+--
+-- TOC entry 4971 (class 2606 OID 18475)
+-- Name: sensor sensor_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sensor
+    ADD CONSTRAINT sensor_pkey PRIMARY KEY (id_sensor);
+
+
+--
+-- TOC entry 4947 (class 2606 OID 18328)
+-- Name: tipo_caja_grande tipo_caja_grande_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.tipo_caja_grande
+    ADD CONSTRAINT tipo_caja_grande_pkey PRIMARY KEY (id_tipo_caja_grande);
+
+
+--
+-- TOC entry 4961 (class 2606 OID 18438)
+-- Name: tipo_cinta_transportadora tipo_cinta_transportadora_codigo_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.tipo_cinta_transportadora
+    ADD CONSTRAINT tipo_cinta_transportadora_codigo_key UNIQUE (codigo);
+
+
+--
+-- TOC entry 4963 (class 2606 OID 18436)
+-- Name: tipo_cinta_transportadora tipo_cinta_transportadora_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.tipo_cinta_transportadora
+    ADD CONSTRAINT tipo_cinta_transportadora_pkey PRIMARY KEY (id_tipo_cinta);
+
+
+--
+-- TOC entry 4933 (class 2606 OID 18250)
+-- Name: tipo_empresa_cliente tipo_empresa_cliente_codigo_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.tipo_empresa_cliente
+    ADD CONSTRAINT tipo_empresa_cliente_codigo_key UNIQUE (codigo);
+
+
+--
+-- TOC entry 4935 (class 2606 OID 18248)
+-- Name: tipo_empresa_cliente tipo_empresa_cliente_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.tipo_empresa_cliente
+    ADD CONSTRAINT tipo_empresa_cliente_pkey PRIMARY KEY (id_tipo_empresa);
+
+
+--
+-- TOC entry 4967 (class 2606 OID 18464)
+-- Name: tipo_sensor tipo_sensor_codigo_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.tipo_sensor
+    ADD CONSTRAINT tipo_sensor_codigo_key UNIQUE (codigo);
+
+
+--
+-- TOC entry 4969 (class 2606 OID 18462)
+-- Name: tipo_sensor tipo_sensor_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.tipo_sensor
+    ADD CONSTRAINT tipo_sensor_pkey PRIMARY KEY (id_tipo_sensor);
+
+
+--
+-- TOC entry 4999 (class 2606 OID 18504)
+-- Name: activar activar_id_pedido_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.activar
+    ADD CONSTRAINT activar_id_pedido_fkey FOREIGN KEY (id_pedido) REFERENCES public.pedido(id_pedido) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5000 (class 2606 OID 18509)
+-- Name: activar activar_id_robot_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.activar
+    ADD CONSTRAINT activar_id_robot_fkey FOREIGN KEY (id_robot) REFERENCES public.robot(id_robot) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 4997 (class 2606 OID 18448)
+-- Name: cinta_transportadora cinta_transportadora_id_tipo_cinta_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cinta_transportadora
+    ADD CONSTRAINT cinta_transportadora_id_tipo_cinta_fkey FOREIGN KEY (id_tipo_cinta) REFERENCES public.tipo_cinta_transportadora(id_tipo_cinta);
+
+
+--
+-- TOC entry 4986 (class 2606 OID 18280)
+-- Name: cliente cliente_id_departamento_empresa_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cliente
+    ADD CONSTRAINT cliente_id_departamento_empresa_fkey FOREIGN KEY (id_departamento_empresa) REFERENCES public.departamento_empresa_cliente(id_departamento);
+
+
+--
+-- TOC entry 4987 (class 2606 OID 18275)
+-- Name: cliente cliente_id_tipo_empresa_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cliente
+    ADD CONSTRAINT cliente_id_tipo_empresa_fkey FOREIGN KEY (id_tipo_empresa) REFERENCES public.tipo_empresa_cliente(id_tipo_empresa);
+
+
+--
+-- TOC entry 5007 (class 2606 OID 18574)
+-- Name: efector_final efector_final_id_robot_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.efector_final
+    ADD CONSTRAINT efector_final_id_robot_fkey FOREIGN KEY (id_robot) REFERENCES public.robot(id_robot) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 4995 (class 2606 OID 18417)
+-- Name: linea_pedido_industrial linea_pedido_industrial_id_pedido_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linea_pedido_industrial
+    ADD CONSTRAINT linea_pedido_industrial_id_pedido_fkey FOREIGN KEY (id_pedido) REFERENCES public.pedido(id_pedido) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 4996 (class 2606 OID 18422)
+-- Name: linea_pedido_industrial linea_pedido_industrial_id_sabor_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linea_pedido_industrial
+    ADD CONSTRAINT linea_pedido_industrial_id_sabor_fkey FOREIGN KEY (id_sabor) REFERENCES public.sabor(id_sabor);
+
+
+--
+-- TOC entry 4993 (class 2606 OID 18393)
+-- Name: linea_pedido_personalizado linea_pedido_personalizado_id_pedido_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linea_pedido_personalizado
+    ADD CONSTRAINT linea_pedido_personalizado_id_pedido_fkey FOREIGN KEY (id_pedido) REFERENCES public.pedido(id_pedido) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 4994 (class 2606 OID 18398)
+-- Name: linea_pedido_personalizado linea_pedido_personalizado_id_sabor_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linea_pedido_personalizado
+    ADD CONSTRAINT linea_pedido_personalizado_id_sabor_fkey FOREIGN KEY (id_sabor) REFERENCES public.sabor(id_sabor);
+
+
+--
+-- TOC entry 4990 (class 2606 OID 18364)
+-- Name: pedido pedido_id_cliente_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.pedido
+    ADD CONSTRAINT pedido_id_cliente_fkey FOREIGN KEY (id_cliente) REFERENCES public.cliente(id_cliente);
+
+
+--
+-- TOC entry 4991 (class 2606 OID 18369)
+-- Name: pedido pedido_id_empresa_envio_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.pedido
+    ADD CONSTRAINT pedido_id_empresa_envio_fkey FOREIGN KEY (id_empresa_envio) REFERENCES public.empresa_envio(id_empresa_envio);
+
+
+--
+-- TOC entry 4992 (class 2606 OID 18374)
+-- Name: pedido pedido_id_tipo_caja_grande_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.pedido
+    ADD CONSTRAINT pedido_id_tipo_caja_grande_fkey FOREIGN KEY (id_tipo_caja_grande) REFERENCES public.tipo_caja_grande(id_tipo_caja_grande);
+
+
+--
+-- TOC entry 5003 (class 2606 OID 18543)
+-- Name: robot_cinta robot_cinta_id_cinta_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.robot_cinta
+    ADD CONSTRAINT robot_cinta_id_cinta_fkey FOREIGN KEY (id_cinta) REFERENCES public.cinta_transportadora(id_cinta) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5004 (class 2606 OID 18538)
+-- Name: robot_cinta robot_cinta_id_robot_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.robot_cinta
+    ADD CONSTRAINT robot_cinta_id_robot_fkey FOREIGN KEY (id_robot) REFERENCES public.robot(id_robot) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5005 (class 2606 OID 18555)
+-- Name: robot_sensor robot_sensor_id_robot_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.robot_sensor
+    ADD CONSTRAINT robot_sensor_id_robot_fkey FOREIGN KEY (id_robot) REFERENCES public.robot(id_robot) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5006 (class 2606 OID 18560)
+-- Name: robot_sensor robot_sensor_id_sensor_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.robot_sensor
+    ADD CONSTRAINT robot_sensor_id_sensor_fkey FOREIGN KEY (id_sensor) REFERENCES public.sensor(id_sensor) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 4988 (class 2606 OID 18314)
+-- Name: sabor sabor_id_proveedor_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sabor
+    ADD CONSTRAINT sabor_id_proveedor_fkey FOREIGN KEY (id_proveedor) REFERENCES public.proveedor(id_proveedor);
+
+
+--
+-- TOC entry 5001 (class 2606 OID 18526)
+-- Name: sensor_cinta sensor_cinta_id_cinta_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sensor_cinta
+    ADD CONSTRAINT sensor_cinta_id_cinta_fkey FOREIGN KEY (id_cinta) REFERENCES public.cinta_transportadora(id_cinta) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5002 (class 2606 OID 18521)
+-- Name: sensor_cinta sensor_cinta_id_sensor_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sensor_cinta
+    ADD CONSTRAINT sensor_cinta_id_sensor_fkey FOREIGN KEY (id_sensor) REFERENCES public.sensor(id_sensor) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 4998 (class 2606 OID 18476)
+-- Name: sensor sensor_id_tipo_sensor_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sensor
+    ADD CONSTRAINT sensor_id_tipo_sensor_fkey FOREIGN KEY (id_tipo_sensor) REFERENCES public.tipo_sensor(id_tipo_sensor);
+
+
+--
+-- TOC entry 4989 (class 2606 OID 18329)
+-- Name: tipo_caja_grande tipo_caja_grande_id_proveedor_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.tipo_caja_grande
+    ADD CONSTRAINT tipo_caja_grande_id_proveedor_fkey FOREIGN KEY (id_proveedor) REFERENCES public.proveedor(id_proveedor);
+
+
+-- Completed on 2026-05-15 23:30:36
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict fjoZQdT5hu9V6mVsSEhPVqhK2QI1hTatmuFbqJcTVXgbsObhNwj6AZNOpP9nW9o
+
